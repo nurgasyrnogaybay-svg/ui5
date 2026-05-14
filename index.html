@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokemon Card</title>
+  </head>
+  <body
+    style="
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #e8e8f0;
+      font-family: sans-serif;
+    "
+  >
+    <div
+      style="
+        background-color: white;
+        width: 300px;
+        border-radius: 20px;
+        overflow: hidden;
+      "
+    >
+      <div
+        style="
+          background-color: #ae9cff;
+          height: 180px;
+          display: flex;
+          justify-content: center;
+          align-items: flex-end;
+        "
+      >
+        <img
+          id="img"
+          src=""
+          alt=""
+          style="height: 180px; position: relative; top: 30px"
+        />
+      </div>
+      <div
+        style="
+          padding: 40px 20px 20px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 15px;
+        "
+      >
+        <p
+          id="hp"
+          style="
+            align-self: flex-end;
+            background: white;
+            border-radius: 20px;
+            padding: 5px 15px;
+            box-shadow: 0 0 5px #ccc;
+            margin: 0;
+          "
+        ></p>
+        <h2 id="name" style="margin: 0"></h2>
+        <div style="display: flex; gap: 10px">
+          <span
+            id="type1"
+            style="
+              background-color: #ae9cff;
+              padding: 5px 15px;
+              border-radius: 20px;
+            "
+          ></span>
+          <span
+            id="type2"
+            style="
+              background-color: #ae9cff;
+              padding: 5px 15px;
+              border-radius: 20px;
+            "
+          ></span>
+        </div>
+        <div style="display: flex; gap: 30px; margin-top: 10px">
+          <div style="text-align: center">
+            <b id="attack"></b>
+            <p style="margin: 0; color: gray">Attack</p>
+          </div>
+          <div style="text-align: center">
+            <b id="defense"></b>
+            <p style="margin: 0; color: gray">Defense</p>
+          </div>
+          <div style="text-align: center">
+            <b id="speed"></b>
+            <p style="margin: 0; color: gray">Speed</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button
+      id="btn"
+      style="
+        margin-top: 30px;
+        padding: 15px 80px;
+        background-color: black;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        cursor: pointer;
+      "
+    >
+      Generate
+    </button>
+
+    <script>
+      const img = document.getElementById("img");
+      const hp = document.getElementById("hp");
+      const name = document.getElementById("name");
+      const type1 = document.getElementById("type1");
+      const type2 = document.getElementById("type2");
+      const attack = document.getElementById("attack");
+      const defense = document.getElementById("defense");
+      const speed = document.getElementById("speed");
+      const btn = document.getElementById("btn");
+
+      async function generatePokemon() {
+        const randomId = Math.floor(Math.random() * 151) + 1;
+        const response = await fetch(
+          `https://pokeapi.co/api/v2/pokemon/${randomId}`,
+        );
+        const data = await response.json();
+
+        img.src = data.sprites.other["official-artwork"].front_default;
+        name.textContent = data.name.toUpperCase();
+        hp.innerText = "HP " + data.stats[0].base_stat;
+        type1.textContent = data.types[0].type.name;
+        type2.textContent = data.types[1] ? data.types[1].type.name : "";
+        attack.textContent = data.stats[1].base_stat;
+        defense.textContent = data.stats[2].base_stat;
+        speed.textContent = data.stats[5].base_stat;
+      }
+
+      btn.addEventListener("click", generatePokemon);
+    </script>
+  </body>
+</html>
